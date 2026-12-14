@@ -2,181 +2,185 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pixel Dungeon COOP – one dungeon, two heroes</title>
-<meta name="description" content="An online co-op roguelike for two devices, based on Shattered Pixel Dungeon. Coming soon for Android.">
+<meta name="description" content="An online co-op roguelike for two devices, based on Shattered Pixel Dungeon. Free and open source for Android.">
 <meta property="og:title" content="Pixel Dungeon COOP">
 <meta property="og:description" content="One dungeon. Two heroes. An online co-op roguelike based on Shattered Pixel Dungeon.">
 <meta property="og:image" content="https://pixeldungeoncoop.github.io/assets/og.jpg">
+<meta property="og:url" content="https://pixeldungeoncoop.github.io/">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0d0c">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<style>
-@font-face { font-family: "Pixel"; src: url("assets/pixel_font.ttf") format("truetype"); font-display: swap; }
-:root {
-	--bg: #0b0d0c; --panel: rgba(20, 24, 22, .78); --line: rgba(150, 220, 150, .16);
-	--text: #e6e9e2; --muted: #a3aaa0; --green: #7dff8a; --gold: #ffd85a;
-}
-* { box-sizing: border-box; }
-html, body { margin: 0; }
-body {
-	min-height: 100vh; background: var(--bg); color: var(--text);
-	font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-	display: flex; flex-direction: column; align-items: center; overflow-x: hidden;
-}
-a { color: var(--green); text-decoration: none; border-bottom: 1px solid rgba(125, 255, 138, .35); }
-a:hover { border-bottom-color: var(--green); }
-
-/* background: SPD's caves splash, slowly drifting, with fog */
-.bg { position: fixed; inset: 0; z-index: -2; background: url("assets/bg-caves.jpg") center / cover no-repeat;
-	filter: brightness(.45) saturate(.9); transform: scale(1.08); animation: drift 40s ease-in-out infinite alternate; }
-.bg::after { content: ""; position: absolute; inset: 0;
-	background: radial-gradient(ellipse at 50% 30%, transparent 0, rgba(11, 13, 12, .55) 55%, var(--bg) 100%); }
-@keyframes drift { from { transform: scale(1.08) translate(-1.5%, 0); } to { transform: scale(1.14) translate(1.5%, -1%); } }
-
-/* embers rising from the dungeon */
-.embers { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.embers i { position: absolute; bottom: -10px; width: 3px; height: 3px; background: var(--green);
-	box-shadow: 0 0 8px var(--green); opacity: 0; animation: rise linear infinite; image-rendering: pixelated; }
-@keyframes rise { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: .9; }
-	100% { transform: translate(var(--dx), -105vh); opacity: 0; } }
-
-main { width: min(920px, 92vw); padding: 9vh 0 40px; text-align: center; }
-
-.logo { position: relative; width: min(720px, 90vw); margin: 0 auto; aspect-ratio: 240 / 64; }
-.logo img { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
-.logo .glow { animation: glow 3.2s ease-in-out infinite; filter: drop-shadow(0 0 6px #4dff6a) drop-shadow(0 0 18px #2bd94a); }
-@keyframes glow { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
-
-.tag { font-family: "Pixel", monospace; font-size: clamp(22px, 4.2vw, 38px); letter-spacing: .04em; margin: 26px 0 6px;
-	text-shadow: 0 2px 0 #000, 0 0 24px rgba(125, 255, 138, .35); }
-.tag em { font-style: normal; color: var(--green); }
-.lead { color: var(--muted); max-width: 640px; margin: 0 auto; }
-
-/* two heroes running side by side */
-.party { display: flex; justify-content: center; gap: 22px; margin: 42px 0 14px; height: 96px; align-items: flex-end; }
-.hero { width: 72px; height: 90px; background-repeat: no-repeat; background-size: 432px 90px; image-rendering: pixelated;
-	animation: run .6s steps(6) infinite, bob 1.2s ease-in-out infinite; filter: drop-shadow(0 6px 4px rgba(0, 0, 0, .7)); }
-.hero.warrior { background-image: url("assets/run-warrior.png"); }
-.hero.huntress { background-image: url("assets/run-huntress.png"); animation-delay: -.3s, -.6s; }
-@keyframes run { from { background-position: 0 0; } to { background-position: -432px 0; } }
-@keyframes bob { 50% { transform: translateY(-2px); } }
-.floor { height: 4px; width: 240px; margin: 0 auto; background: linear-gradient(90deg, transparent, rgba(125, 255, 138, .5), transparent); }
-
-.soon { display: inline-flex; align-items: center; gap: 12px; margin-top: 34px; padding: 12px 22px;
-	font-family: "Pixel", monospace; font-size: 22px; letter-spacing: .06em; color: var(--gold);
-	background: var(--panel); border: 2px solid rgba(255, 216, 90, .45); border-radius: 4px;
-	box-shadow: 0 0 0 4px rgba(0, 0, 0, .5), 0 0 30px rgba(255, 216, 90, .12); }
-.soon::before { content: ""; width: 10px; height: 10px; background: var(--gold); box-shadow: 0 0 10px var(--gold); animation: blink 1.4s steps(2) infinite; }
-@keyframes blink { 50% { opacity: .15; } }
-.soon-sub { color: var(--muted); font-size: 15px; margin-top: 10px; }
-
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 56px 0 0; text-align: left; }
-.fact { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; backdrop-filter: blur(4px); }
-.fact b { display: block; font-family: "Pixel", monospace; font-weight: normal; font-size: 20px; color: var(--green); margin-bottom: 4px; }
-.fact span { color: var(--muted); font-size: 15px; }
-
-.credits { margin: 64px auto 0; padding: 26px 28px; max-width: 760px; text-align: left; background: var(--panel);
-	border: 1px solid var(--line); border-left: 4px solid var(--green); border-radius: 6px; backdrop-filter: blur(4px); }
-.credits h2 { font-family: "Pixel", monospace; font-weight: normal; font-size: 26px; margin: 0 0 10px; }
-.credits p { margin: 0 0 12px; }
-.credits p:last-child { margin: 0; color: var(--muted); font-size: 15px; }
-.spd { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
-.spd a { border: 1px solid rgba(125, 255, 138, .4); border-radius: 4px; padding: 7px 14px; background: rgba(125, 255, 138, .07); }
-.spd a:hover { background: rgba(125, 255, 138, .16); }
-
-footer { color: var(--muted); font-size: 13px; padding: 30px 16px 40px; text-align: center; }
-.lang { position: fixed; top: 14px; right: 16px; font-family: "Pixel", monospace; font-size: 16px; }
-.lang button { background: var(--panel); color: var(--muted); border: 1px solid var(--line); padding: 4px 10px; cursor: pointer; font: inherit; }
-.lang button[aria-pressed="true"] { color: var(--green); border-color: var(--green); }
-
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } .logo .glow { opacity: .6; } }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
-<div class="embers" aria-hidden="true"></div>
-<div class="lang"><button data-set="en">EN</button><button data-set="de">DE</button></div>
 
-<main>
-	<h1 class="logo" aria-label="Pixel Dungeon COOP">
-		<img src="assets/logo.png" alt="">
-		<img class="glow" src="assets/logo-glow.png" alt="">
-	</h1>
-
-	<p class="tag" data-i18n="tag">One dungeon. <em>Two heroes.</em></p>
-	<p class="lead" data-i18n="lead">An online co-op roguelike for two devices: explore, fight and loot your way down together, every player on their own phone. Turn-based.</p>
-
-	<div class="party" aria-hidden="true"><div class="hero warrior"></div><div class="hero huntress"></div></div>
-	<div class="floor" aria-hidden="true"></div>
-
-	<div class="soon" data-i18n="soon">Coming soon</div>
-	<div class="soon-sub" data-i18n="soonSub">Free and open source, for Android via F-Droid.</div>
-
-	<section class="facts">
-		<div class="fact"><b data-i18n="f1t">Shared timeline</b><span data-i18n="f1">Both heroes act on one clock, each at their own speed.</span></div>
-		<div class="fact"><b data-i18n="f2t">Down, not out</b><span data-i18n="f2">A fallen hero can be revived by the partner.</span></div>
-		<div class="fact"><b data-i18n="f3t">No account</b><span data-i18n="f3">Connect with an invite, encrypted end to end.</span></div>
-	</section>
-
-	<section class="credits">
-		<h2 data-i18n="ct">Built on Shattered Pixel Dungeon</h2>
-		<p data-i18n-html="c1">Pixel Dungeon COOP is a fork of <a href="https://shatteredpixel.com/">Shattered Pixel Dungeon</a> by Evan Debenham, which is based on <a href="https://github.com/watabou/pixel-dungeon">Pixel Dungeon</a> by Watabou. Almost everything you will see, the dungeon, the heroes, the art, the music and the rules, is their work.</p>
-		<p data-i18n="c2">Huge thanks to Evan for the love and work he puts into the game. This co-op version was built with the help of AI and depends entirely on his work.</p>
-		<div class="spd">
-			<a href="https://shatteredpixel.com/" data-i18n="l1">Shattered Pixel Dungeon</a>
-			<a href="https://github.com/00-Evan/shattered-pixel-dungeon" data-i18n="l2">Source on GitHub</a>
+<nav class="nav" id="nav">
+	<div class="wrap">
+		<a class="brand px" href="#top"><img src="assets/favicon.png" alt=""><span>Pixel Dungeon COOP</span></a>
+		<div class="links">
+			<a href="#screens" data-i18n="navScreens">Screenshots</a>
+			<a href="#features" data-i18n="navFeatures">Features</a>
+			<a href="#together" data-i18n="navTogether">Play together</a>
+			<a href="#credits" data-i18n="navCredits">Credits</a>
+			<a href="#faq">FAQ</a>
 		</div>
-		<p data-i18n="c3">Pixel Dungeon COOP is an unofficial fan project and is not affiliated with or endorsed by Shattered Pixel.</p>
-	</section>
-</main>
+		<div class="lang"><button data-set="en">EN</button><button data-set="de">DE</button></div>
+		<a class="btn primary" href="#download" data-i18n="navDownload">Download</a>
+	</div>
+</nav>
 
-<footer data-i18n="foot">Pixel Dungeon COOP · GPL-3.0 · Art and music from Shattered Pixel Dungeon</footer>
+<header class="hero" id="top">
+	<div class="bg" aria-hidden="true"></div>
+	<div class="embers" aria-hidden="true"></div>
+	<div class="wrap">
+		<h1 class="logo" aria-label="Pixel Dungeon COOP">
+			<img src="assets/logo.png" alt="">
+			<img class="glow" src="assets/logo-glow.png" alt="">
+		</h1>
+		<p class="slogan px" data-i18n="slogan">One dungeon. <em>Two heroes.</em></p>
+		<p class="lead" data-i18n="lead">An online co-op roguelike for two devices: explore, fight and loot your way down together, every player on their own phone. Turn-based.</p>
+		<div class="party" aria-hidden="true"><div class="runner warrior"></div><div class="runner huntress"></div></div>
+		<div class="floorline" aria-hidden="true"></div>
+		<div class="cta">
+			<a class="btn primary" href="#download"><img src="assets/i-chest.png" alt=""><span data-i18n="ctaDownload">Download for Android</span></a>
+			<a class="btn ghost" href="https://github.com/pixeldungeoncoop/pixel-dungeon-coop" data-i18n="ctaSource">Source code</a>
+		</div>
+		<p class="cta-note" data-i18n="ctaNote">Free and open source · no account · no ads · based on Shattered Pixel Dungeon</p>
+	</div>
+	<a class="scroll-hint" href="#screens" aria-label="Scroll down">⌄</a>
+</header>
 
-<script>
-const T = {
-	de: {
-		tag: "Ein Dungeon. <em>Zwei Helden.</em>",
-		lead: "Ein Online-Koop-Roguelike für zwei Geräte: gemeinsam erkunden, kämpfen und plündern, jeder auf seinem eigenen Handy. Rundenbasiert.",
-		soon: "Bald verfügbar", soonSub: "Frei und quelloffen, für Android über F-Droid.",
-		f1t: "Gemeinsame Zeitleiste", f1: "Beide Helden handeln auf einer Uhr, jeder in seinem Tempo.",
-		f2t: "Nieder, nicht tot", f2: "Ein gefallener Held kann vom Partner wiederbelebt werden.",
-		f3t: "Kein Konto", f3: "Verbinden per Einladung, Ende-zu-Ende verschlüsselt.",
-		ct: "Gebaut auf Shattered Pixel Dungeon",
-		c1: 'Pixel Dungeon COOP ist ein Fork von <a href="https://shatteredpixel.com/">Shattered Pixel Dungeon</a> von Evan Debenham, das auf <a href="https://github.com/watabou/pixel-dungeon">Pixel Dungeon</a> von Watabou beruht. Fast alles, was du sehen wirst, das Dungeon, die Helden, Grafik, Musik und Regeln, ist ihre Arbeit.',
-		c2: "Ein großes Dankeschön an Evan für die Liebe und Arbeit, die er in das Spiel steckt. Diese Koop-Version wurde mit Hilfe von KI gebaut und ist ganz auf seine Arbeit angewiesen.",
-		l1: "Shattered Pixel Dungeon", l2: "Quellcode auf GitHub",
-		c3: "Pixel Dungeon COOP ist ein inoffizielles Fan-Projekt und steht in keiner Verbindung zu Shattered Pixel.",
-		foot: "Pixel Dungeon COOP · GPL-3.0 · Grafik und Musik aus Shattered Pixel Dungeon"
-	}
-};
-const EN = {};
-document.querySelectorAll("[data-i18n]").forEach(e => EN[e.dataset.i18n] = e.innerHTML);
-document.querySelectorAll("[data-i18n-html]").forEach(e => EN[e.dataset.i18nHtml] = e.innerHTML);
-T.en = EN;
-function setLang(l) {
-	const t = T[l] || EN;
-	document.documentElement.lang = l;
-	document.querySelectorAll("[data-i18n]").forEach(e => { if (t[e.dataset.i18n]) e.innerHTML = t[e.dataset.i18n]; });
-	document.querySelectorAll("[data-i18n-html]").forEach(e => { if (t[e.dataset.i18nHtml]) e.innerHTML = t[e.dataset.i18nHtml]; });
-	document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.set === l));
-	try { localStorage.setItem("lang", l); } catch (e) {}
-}
-document.querySelectorAll(".lang button").forEach(b => b.onclick = () => setLang(b.dataset.set));
-let saved = null; try { saved = localStorage.getItem("lang"); } catch (e) {}
-setLang(saved || ((navigator.language || "en").startsWith("de") ? "de" : "en"));
+<section class="block" id="screens">
+	<div class="wrap">
+		<p class="kicker reveal" data-i18n="kScreens">In the dungeon</p>
+		<h2 class="reveal" data-i18n="hScreens">Two players, one adventure</h2>
+		<p class="intro reveal" data-i18n="iScreens">Every player sees the dungeon on their own device, with their own hero in focus, and always knows what the partner is up to.</p>
+		<div class="shots reveal">
+			<figure class="shot"><img src="assets/shot-fight.png" alt="Warrior and huntress fighting a guard and a skeleton" loading="lazy" width="720" height="800">
+				<figcaption><b data-i18n="s1t">Fight side by side</b><span data-i18n="s1">Markers in each player's color show the chosen targets.</span></figcaption></figure>
+			<figure class="shot"><img src="assets/shot-revive.png" alt="The warrior revives the huntress" loading="lazy" width="720" height="800">
+				<figcaption><b data-i18n="s2t">Back on your feet</b><span data-i18n="s2">Fallen heroes are knocked down, not dead, until the partner revives them.</span></figcaption></figure>
+			<figure class="shot"><img src="assets/shot-ping.png" alt="Player 2 points at a skeleton and writes a chat message" loading="lazy" width="720" height="800">
+				<figcaption><b data-i18n="s3t">Ping and chat</b><span data-i18n="s3">Point at a cell or send a quick message to plan the next move.</span></figcaption></figure>
+			<figure class="shot"><img src="assets/shot-invite.png" alt="The invite window of the host" loading="lazy" width="720" height="800">
+				<figcaption><b data-i18n="s4t">Invite your partner</b><span data-i18n="s4">Share an invite through a messenger, no account needed.</span></figcaption></figure>
+			<figure class="shot"><img src="assets/shot-title.png" alt="Title screen of Pixel Dungeon COOP" loading="lazy" width="720" height="800">
+				<figcaption><b data-i18n="s5t">The dungeon awaits</b><span data-i18n="s5">The familiar Shattered Pixel Dungeon, now for two.</span></figcaption></figure>
+		</div>
+	</div>
+</section>
 
-const em = document.querySelector(".embers");
-for (let i = 0; i < 26; i++) {
-	const s = document.createElement("i");
-	s.style.left = Math.random() * 100 + "vw";
-	s.style.setProperty("--dx", (Math.random() * 120 - 60) + "px");
-	s.style.animationDuration = 9 + Math.random() * 12 + "s";
-	s.style.animationDelay = -Math.random() * 20 + "s";
-	if (Math.random() < .3) { s.style.background = "#ffd85a"; s.style.boxShadow = "0 0 8px #ffd85a"; }
-	em.appendChild(s);
-}
-</script>
+<section class="block alt" id="features">
+	<div class="wrap">
+		<p class="kicker reveal" data-i18n="kFeatures">Features</p>
+		<h2 class="reveal" data-i18n="hFeatures">Made for two</h2>
+		<p class="intro reveal" data-i18n="iFeatures">All of Shattered Pixel Dungeon, rebuilt so that two heroes can descend together, without turning the classic roguelike into something else.</p>
+		<div class="features">
+			<div class="feature reveal"><img src="assets/i-hourglass.png" alt=""><h3 data-i18n="f1t">Turn-based, together</h3><p data-i18n="f1">Both heroes act on one shared timeline, each at their own speed. You see where your partner is heading and when it is your turn.</p></div>
+			<div class="feature reveal"><img src="assets/i-ankh.png" alt=""><h3 data-i18n="f2t">Down, not out</h3><p data-i18n="f2">A hero who falls is knocked down first. Stand next to them to get them back on their feet. The run only ends when both are down.</p></div>
+			<div class="feature reveal"><img src="assets/i-pouch.png" alt=""><h3 data-i18n="f3t">Share the loot</h3><p data-i18n="f3">Gold and alchemical energy are shared, every hero keeps their own backpack. Hand items over to your partner, stacks with a slider.</p></div>
+			<div class="feature reveal"><img src="assets/i-sword.png" alt=""><h3 data-i18n="f4t">Balanced for two</h3><p data-i18n="f4">Enemies and bosses are adjusted for two heroes. Three difficulty presets, and every value can be fine-tuned.</p></div>
+			<div class="feature reveal"><img src="assets/i-crystalkey.png" alt=""><h3 data-i18n="f5t">No account, no server</h3><p data-i18n="f5">The host shares an invite, the partner opens it. No registration, no lobby, no ads.</p></div>
+			<div class="feature reveal"><img src="assets/i-beacon.png" alt=""><h3 data-i18n="f6t">Encrypted connection</h3><p data-i18n="f6">Direct in the same Wi-Fi or over the internet, otherwise through relays. Always end-to-end encrypted.</p></div>
+			<div class="feature reveal"><img src="assets/i-torch.png" alt=""><h3 data-i18n="f7t">Ping and chat</h3><p data-i18n="f7">Show your partner where to go, warn them of a trap, or just say hi.</p></div>
+			<div class="feature reveal"><img src="assets/i-chest.png" alt=""><h3 data-i18n="f8t">Saves to take along</h3><p data-i18n="f8">An autosave plus six slots. Export all saves into one file and import them on another device.</p></div>
+			<div class="feature reveal"><img src="assets/i-amulet.png" alt=""><h3 data-i18n="f9t">All of Shattered PD</h3><p data-i18n="f9">Six heroes with subclasses and talents, hundreds of items, five regions with 26 floors, bosses, challenges and badges.</p></div>
+		</div>
+	</div>
+</section>
+
+<section class="block" id="together">
+	<div class="wrap steps">
+		<div>
+			<p class="kicker reveal" data-i18n="kTogether">Play together</p>
+			<h2 class="reveal" data-i18n="hTogether">Ready in three steps</h2>
+			<p class="intro reveal" data-i18n="iTogether">Both players need the game in the same version and a network connection.</p>
+			<ol>
+				<li class="reveal"><b data-i18n="st1t">Host a game</b><span data-i18n="st1">Co-op menu → "Host online game" → "Share invite". Send it to your partner, best through an end-to-end encrypted messenger.</span></li>
+				<li class="reveal"><b data-i18n="st2t">Join</b><span data-i18n="st2">Your partner opens the invite with the game or pastes it under "Join online game". If no connection can be made, the game offers an answer to send back.</span></li>
+				<li class="reveal"><b data-i18n="st3t">Choose your heroes</b><span data-i18n="st3">Each player picks a hero on their own device, the host picks the difficulty. Down you go.</span></li>
+			</ol>
+		</div>
+		<figure class="shot reveal"><img src="assets/shot-invite.png" alt="" loading="lazy" width="720" height="800"></figure>
+	</div>
+</section>
+
+<section class="block alt" id="network">
+	<div class="wrap">
+		<p class="kicker reveal" data-i18n="kNet">Network and privacy</p>
+		<h2 class="reveal" data-i18n="hNet">Honest about the connection</h2>
+		<p class="intro reveal" data-i18n="iNet">The game needs a network connection. It uses a few public services to find a way between the two devices; none of them can read the game.</p>
+		<div class="net">
+			<div class="reveal"><h3 data-i18n="n1t">Direct first</h3><p data-i18n="n1">Where possible the devices talk directly: same Wi-Fi, IPv6 or UDP hole punching.</p></div>
+			<div class="reveal"><h3 data-i18n="n2t">Relays as fallback</h3><p data-i18n="n2">Otherwise packets go through public MQTT brokers (HiveMQ, EMQX, Mosquitto, changeable in the game). They only see encrypted data, IP addresses and data volume.</p></div>
+			<div class="reveal"><h3 data-i18n="n3t">Helpers</h3><p data-i18n="n3">Public STUN servers (Google, Cloudflare) tell the game its public address; DNS over HTTPS helps if a broker name can't be resolved.</p></div>
+			<div class="reveal"><h3 data-i18n="n4t">No tracking</h3><p data-i18n="n4">No account, no analytics, no ads. Error reports only leave the device if you share them yourself.</p></div>
+		</div>
+	</div>
+</section>
+
+<section class="block" id="credits">
+	<div class="wrap">
+		<div class="credits reveal">
+			<div class="art" aria-hidden="true"></div>
+			<div class="txt">
+				<p class="kicker" data-i18n="kCredits">Credits</p>
+				<h2 data-i18n="hCredits">Built on Shattered Pixel Dungeon</h2>
+				<p data-i18n="c1">Pixel Dungeon COOP is a fork of <a href="https://shatteredpixel.com/">Shattered Pixel Dungeon</a> by Evan Debenham, which is based on <a href="https://github.com/watabou/pixel-dungeon">Pixel Dungeon</a> by Watabou. The dungeon, the heroes, the art, the music and the rules are their work.</p>
+				<p data-i18n="c2">Huge thanks to Evan for the love and work he puts into the game. This co-op version was built with the help of AI and depends entirely on his work.</p>
+				<p data-i18n="c3">Enjoying the dungeon? Play and support the original.</p>
+				<div class="extlinks">
+					<a href="https://shatteredpixel.com/">shatteredpixel.com</a>
+					<a href="https://github.com/00-Evan/shattered-pixel-dungeon" data-i18n="l2">Shattered PD on GitHub</a>
+					<a href="https://github.com/watabou/pixel-dungeon" data-i18n="l3">Pixel Dungeon by Watabou</a>
+				</div>
+				<p class="small" data-i18n="c4">Pixel Dungeon COOP is an unofficial fan project and is not affiliated with or endorsed by Shattered Pixel. Please report problems with this version to us, not to Shattered Pixel Dungeon.</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="block alt" id="faq">
+	<div class="wrap">
+		<p class="kicker reveal">FAQ</p>
+		<h2 class="reveal" data-i18n="hFaq">Questions</h2>
+		<div class="faq">
+			<details class="reveal"><summary data-i18n="q1">Can I play alone?</summary><p data-i18n="a1">No, this version is made for two players on two devices. For solo play, get the original <a href="https://shatteredpixel.com/">Shattered Pixel Dungeon</a>.</p></details>
+			<details class="reveal"><summary data-i18n="q2">What does it cost?</summary><p data-i18n="a2">Nothing. Pixel Dungeon COOP is free and open source (GPL-3.0), without ads or in-app purchases.</p></details>
+			<details class="reveal"><summary data-i18n="q3">Is there an iPhone version?</summary><p data-i18n="a3">Not at the moment. The game is made for Android; a desktop build exists for testing.</p></details>
+			<details class="reveal"><summary data-i18n="q4">Can I take my Shattered PD saves along?</summary><p data-i18n="a4">No. Pixel Dungeon COOP is a separate app with its own co-op saves; Shattered Pixel Dungeon stays untouched next to it.</p></details>
+			<details class="reveal"><summary data-i18n="q5">Can I switch from the APK to F-Droid later?</summary><p data-i18n="a5">Yes, but F-Droid signs apps with its own key, so the app has to be reinstalled. Export your saves first (co-op menu → "Transfer saves") and import them afterwards.</p></details>
+			<details class="reveal"><summary data-i18n="q6">Where do I report bugs?</summary><p data-i18n="a6">In the <a href="https://github.com/pixeldungeoncoop/pixel-dungeon-coop/issues">issue tracker</a>, please not to Shattered Pixel Dungeon.</p></details>
+		</div>
+	</div>
+</section>
+
+<section class="download" id="download">
+	<div class="wrap">
+		<p class="kicker reveal" data-i18n="kDl">Download</p>
+		<h2 class="reveal" data-i18n="hDl">Grab a friend and descend</h2>
+		<p class="intro reveal" style="margin: 0 auto" data-i18n="iDl">Current version 0.1.0, based on Shattered Pixel Dungeon 4.0.3. Android 5.0 or newer.</p>
+		<div class="cta reveal">
+			<a class="btn primary" href="https://github.com/pixeldungeoncoop/pixel-dungeon-coop/releases/latest"><img src="assets/i-chest.png" alt=""><span data-i18n="dlApk">APK on GitHub</span></a>
+			<span class="btn ghost" style="cursor: default" data-i18n="dlFdroid">F-Droid: coming soon</span>
+		</div>
+		<p class="cta-note reveal" data-i18n="dlNote">To install the APK, allow your browser or file manager to install apps.</p>
+	</div>
+</section>
+
+<footer>
+	<div class="wrap">
+		<span data-i18n="foot">Pixel Dungeon COOP · GPL-3.0 · art and music from Shattered Pixel Dungeon</span>
+		<span><a href="https://github.com/pixeldungeoncoop/pixel-dungeon-coop" data-i18n="fSource">Source code</a> · <a href="https://shatteredpixel.com/">Shattered Pixel Dungeon</a> · <a href="https://github.com/pixeldungeoncoop/pixeldungeoncoop.github.io" data-i18n="fSite">This website</a></span>
+	</div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot"><img alt=""></div>
+
+<script src="app.js"></script>
 </body>
 </html>
