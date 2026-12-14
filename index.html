@@ -59,7 +59,7 @@ main { width: min(920px, 92vw); padding: 9vh 0 40px; text-align: center; }
 .hero { width: 72px; height: 90px; background-repeat: no-repeat; background-size: 432px 90px; image-rendering: pixelated;
 	animation: run .6s steps(6) infinite, bob 1.2s ease-in-out infinite; filter: drop-shadow(0 6px 4px rgba(0, 0, 0, .7)); }
 .hero.warrior { background-image: url("assets/run-warrior.png"); }
-.hero.mage { background-image: url("assets/run-mage.png"); animation-delay: -.3s, -.6s; }
+.hero.huntress { background-image: url("assets/run-huntress.png"); animation-delay: -.3s, -.6s; }
 @keyframes run { from { background-position: 0 0; } to { background-position: -432px 0; } }
 @keyframes bob { 50% { transform: translateY(-2px); } }
 .floor { height: 4px; width: 240px; margin: 0 auto; background: linear-gradient(90deg, transparent, rgba(125, 255, 138, .5), transparent); }
@@ -108,7 +108,7 @@ footer { color: var(--muted); font-size: 13px; padding: 30px 16px 40px; text-ali
 	<p class="tag" data-i18n="tag">Two heroes. <em>One dungeon.</em></p>
 	<p class="lead" data-i18n="lead">An online co-op roguelike for two devices: explore, fight and loot your way down together, every player on their own phone.</p>
 
-	<div class="party" aria-hidden="true"><div class="hero warrior"></div><div class="hero mage"></div></div>
+	<div class="party" aria-hidden="true"><div class="hero warrior"></div><div class="hero huntress"></div></div>
 	<div class="floor" aria-hidden="true"></div>
 
 	<div class="soon" data-i18n="soon">Coming soon</div>
