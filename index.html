@@ -77,11 +77,11 @@
 			<div class="feature reveal"><img src="assets/i-hourglass.png" alt=""><h3 data-i18n="f1t">Turn-based, together</h3><p data-i18n="f1">Both heroes act on one shared timeline, each at their own speed. You see where your partner is heading and when it is your turn.</p></div>
 			<div class="feature reveal"><img src="assets/i-ankh.png" alt=""><h3 data-i18n="f2t">Down, not out</h3><p data-i18n="f2">A hero who falls is knocked down first. Stand next to them to get them back on their feet. The run only ends when both are down.</p></div>
 			<div class="feature reveal"><img src="assets/i-pouch.png" alt=""><h3 data-i18n="f3t">Share the loot</h3><p data-i18n="f3">Gold and alchemical energy are shared, every hero keeps their own backpack. Hand items over to your partner, stacks with a slider.</p></div>
-			<div class="feature reveal"><img src="assets/i-sword.png" alt=""><h3 data-i18n="f4t">Balanced for two</h3><p data-i18n="f4">Enemies and bosses are adjusted for two heroes. Three difficulty presets, and every value can be fine-tuned.</p></div>
+			<div class="feature reveal"><img src="assets/i-sword.png" alt=""><h3 data-i18n="f4t">Balanced for two</h3><p data-i18n="f4">Enemies and bosses are adjusted for two heroes. Two difficulty levels: Easy lets you save, Normal does not.</p></div>
 			<div class="feature reveal"><img src="assets/i-crystalkey.png" alt=""><h3 data-i18n="f5t">No account, no server</h3><p data-i18n="f5">The host shares an invite, the partner opens it. No registration, no lobby, no ads.</p></div>
 			<div class="feature reveal"><img src="assets/i-beacon.png" alt=""><h3 data-i18n="f6t">Encrypted connection</h3><p data-i18n="f6">Direct in the same Wi-Fi or over the internet, otherwise through relays. Always end-to-end encrypted.</p></div>
 			<div class="feature reveal"><img src="assets/i-torch.png" alt=""><h3 data-i18n="f7t">Ping and chat</h3><p data-i18n="f7">Show your partner where to go, warn them of a trap, or just say hi.</p></div>
-			<div class="feature reveal"><img src="assets/i-chest.png" alt=""><h3 data-i18n="f8t">Saves to take along</h3><p data-i18n="f8">An autosave plus six slots. Export all saves into one file and import them on another device.</p></div>
+			<div class="feature reveal"><img src="assets/i-chest.png" alt=""><h3 data-i18n="f8t">Saves to take along</h3><p data-i18n="f8">The game keeps your run automatically; on Easy you can also save into six slots. Export all saves into one file and move them to another device.</p></div>
 			<div class="feature reveal"><img src="assets/i-amulet.png" alt=""><h3 data-i18n="f9t">All of Shattered PD</h3><p data-i18n="f9">Six heroes with subclasses and talents, hundreds of items, five regions with 26 floors, bosses, challenges and badges.</p></div>
 		</div>
 	</div>
@@ -109,7 +109,7 @@
 		<p class="intro reveal" data-i18n="iNet">The game needs a network connection. It uses a few public services to find a way between the two devices; none of them can read the game.</p>
 		<div class="net">
 			<div class="reveal"><h3 data-i18n="n1t">Direct first</h3><p data-i18n="n1">Where possible the devices talk directly: same Wi-Fi, IPv6 or UDP hole punching.</p></div>
-			<div class="reveal"><h3 data-i18n="n2t">Relays as fallback</h3><p data-i18n="n2">Otherwise packets go through public MQTT brokers (HiveMQ, EMQX, Mosquitto, changeable in the game). They only see encrypted data, IP addresses and data volume.</p></div>
+			<div class="reveal"><h3 data-i18n="n2t">Relays as fallback</h3><p data-i18n="n2">Otherwise packets go through public MQTT brokers (HiveMQ, EMQX, Mosquitto, changeable in the settings). They only see encrypted data, IP addresses and data volume.</p></div>
 			<div class="reveal"><h3 data-i18n="n3t">Helpers</h3><p data-i18n="n3">Public STUN servers (Google, Cloudflare) tell the game its public address; DNS over HTTPS helps if a broker name can't be resolved.</p></div>
 			<div class="reveal"><h3 data-i18n="n4t">No tracking</h3><p data-i18n="n4">No account, no analytics, no ads. Error reports only leave the device if you share them yourself.</p></div>
 		</div>
@@ -146,7 +146,7 @@
 			<details class="reveal"><summary data-i18n="q2">What does it cost?</summary><p data-i18n="a2">Nothing. Pixel Dungeon COOP is free and open source (GPL-3.0), without ads or in-app purchases.</p></details>
 			<details class="reveal"><summary data-i18n="q3">Is there an iPhone version?</summary><p data-i18n="a3">Not at the moment. The game is made for Android; a desktop build exists for testing.</p></details>
 			<details class="reveal"><summary data-i18n="q4">Can I take my Shattered PD saves along?</summary><p data-i18n="a4">No. Pixel Dungeon COOP is a separate app with its own co-op saves; Shattered Pixel Dungeon stays untouched next to it.</p></details>
-			<details class="reveal"><summary data-i18n="q5">Can I switch from the APK to F-Droid later?</summary><p data-i18n="a5">Yes, but F-Droid signs apps with its own key, so the app has to be reinstalled. Export your saves first (co-op menu → "Transfer saves") and import them afterwards.</p></details>
+			<details class="reveal"><summary data-i18n="q5">Can I switch from the APK to F-Droid later?</summary><p data-i18n="a5">Yes, but F-Droid signs apps with its own key, so the app has to be reinstalled. Export your saves first (Settings → “Transfer saves”) and import them afterwards.</p></details>
 			<details class="reveal"><summary data-i18n="q6">Where do I report bugs?</summary><p data-i18n="a6">In the <a href="https://github.com/pixeldungeoncoop/pixel-dungeon-coop/issues">issue tracker</a>, please not to Shattered Pixel Dungeon.</p></details>
 		</div>
 	</div>
@@ -156,7 +156,7 @@
 	<div class="wrap">
 		<p class="kicker reveal" data-i18n="kDl">Download</p>
 		<h2 class="reveal" data-i18n="hDl">Grab a friend and descend</h2>
-		<p class="intro reveal" style="margin: 0 auto" data-i18n="iDl">Current version 0.1.0, based on Shattered Pixel Dungeon 4.0.3. Android 5.0 or newer.</p>
+		<p class="intro reveal" style="margin: 0 auto" data-i18n="iDl">Current version 0.2.0, based on Shattered Pixel Dungeon 4.0.3. Android 7.0 or newer.</p>
 		<div class="cta reveal">
 			<a class="btn primary" href="https://github.com/pixeldungeoncoop/pixel-dungeon-coop/releases/latest"><img src="assets/i-chest.png" alt=""><span data-i18n="dlApk">APK on GitHub</span></a>
 			<span class="btn ghost" style="cursor: default" data-i18n="dlFdroid">F-Droid: coming soon</span>
