@@ -1,19 +1,11 @@
 // Pixel Dungeon COOP website: language switch, embers, lightbox, reveal on scroll, solid navigation
 
 const DE = {
-	navScreens: "Bilder", navFeatures: "Features", navTogether: "Zusammen spielen", navCredits: "Credits", navDownload: "Download",
+	navFeatures: "Features", navTogether: "Zusammen spielen", navCredits: "Credits", navDownload: "Download",
 	slogan: "Ein Dungeon. <em>Zwei Helden.</em>",
 	lead: "Ein Online-Koop-Roguelike für zwei Geräte: gemeinsam erkunden, kämpfen und plündern, jeder auf seinem eigenen Handy. Rundenbasiert.",
 	ctaDownload: "Download für Android", ctaSource: "Quellcode",
 	ctaNote: "Frei und quelloffen · kein Konto · keine Werbung · basiert auf Shattered Pixel Dungeon",
-
-	kScreens: "Im Dungeon", hScreens: "Zwei Spieler, ein Abenteuer",
-	iScreens: "Jeder sieht das Dungeon auf seinem eigenen Gerät, mit dem eigenen Helden im Blick, und weiß immer, was der Partner gerade vorhat.",
-	s1t: "Seite an Seite kämpfen", s1: "Markierungen in der Farbe jedes Spielers zeigen die gewählten Ziele.",
-	s2t: "Wieder auf die Beine", s2: "Gefallene Helden sind nur niedergestreckt, bis der Partner sie wiederbelebt.",
-	s3t: "Zeigen und chatten", s3: "Auf ein Feld zeigen oder eine kurze Nachricht schicken, um den nächsten Zug zu planen.",
-	s4t: "Partner einladen", s4: "Eine Einladung per Messenger teilen, ohne Konto.",
-	s5t: "Das Dungeon wartet", s5: "Das vertraute Shattered Pixel Dungeon, jetzt zu zweit.",
 
 	kFeatures: "Features", hFeatures: "Gemacht für zwei",
 	iFeatures: "Das ganze Shattered Pixel Dungeon, umgebaut, damit zwei Helden gemeinsam hinabsteigen können, ohne aus dem klassischen Roguelike etwas anderes zu machen.",
