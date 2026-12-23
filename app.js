@@ -40,7 +40,7 @@ const DE = {
 	c4: "Pixel Dungeon COOP ist ein inoffizielles Fan-Projekt und steht in keiner Verbindung zu Shattered Pixel. Fehler in dieser Version bitte an uns melden, nicht an Shattered Pixel Dungeon.",
 
 	hFaq: "Fragen",
-	q1: "Kann ich allein spielen?", a1: 'Nein, diese Version ist für zwei Spieler auf zwei Geräten gemacht. Allein spielst du am besten das Original <a href="https://shatteredpixel.com/">Shattered Pixel Dungeon</a>.',
+	q1: "Kann ich allein spielen?", a1: 'Ja, zusammen mit einem Bot: Wähle „Mit Bot zusammen spielen“, dann übernimmt er den zweiten Helden, ganz ohne Verbindung. Für einen Lauf mit nur einem Helden nimm das Original <a href="https://shatteredpixel.com/">Shattered Pixel Dungeon</a>.',
 	q2: "Was kostet es?", a2: "Nichts. Pixel Dungeon COOP ist frei und quelloffen (GPL-3.0), ohne Werbung und ohne In-App-Käufe.",
 	q3: "Gibt es eine iPhone-Version?", a3: "Im Moment nicht. Das Spiel ist für Android gemacht; eine Desktop-Version gibt es zum Testen.",
 	q4: "Kann ich meine Shattered-PD-Spielstände mitnehmen?", a4: "Nein. Pixel Dungeon COOP ist eine eigene App mit eigenen Koop-Spielständen; Shattered Pixel Dungeon bleibt daneben unberührt.",
@@ -48,7 +48,7 @@ const DE = {
 	q6: "Wo melde ich Fehler?", a6: 'Im <a href="https://github.com/pixeldungeoncoop/pixel-dungeon-coop/issues">Issue-Tracker</a>, bitte nicht bei Shattered Pixel Dungeon.',
 
 	kDl: "Download", hDl: "Schnapp dir jemanden und steig hinab",
-	iDl: "Aktuelle Version 0.2.0, basiert auf Shattered Pixel Dungeon 4.0.3. Android 7.0 oder neuer.",
+	iDl: "Aktuelle Version 0.2.1, basiert auf Shattered Pixel Dungeon 4.0.3. Android 7.0 oder neuer.",
 	dlApk: "APK auf GitHub", dlFdroid: "F-Droid: bald verfügbar",
 	dlNote: "Zum Installieren der APK musst du deinem Browser oder Dateimanager erlauben, Apps zu installieren.",
 	foot: "Pixel Dungeon COOP · GPL-3.0 · Grafik und Musik aus Shattered Pixel Dungeon",
