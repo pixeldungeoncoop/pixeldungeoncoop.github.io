@@ -48,7 +48,7 @@ const DE = {
 	q6: "Wo melde ich Fehler?", a6: 'Im <a href="https://github.com/pixeldungeoncoop/pixel-dungeon-coop/issues">Issue-Tracker</a>, bitte nicht bei Shattered Pixel Dungeon.',
 
 	kDl: "Download", hDl: "Schnapp dir jemanden und steig hinab",
-	iDl: "Aktuelle Version 0.2.2, basiert auf Shattered Pixel Dungeon 4.0.3. Android 7.0 oder neuer.",
+	iDl: "Aktuelle Version 0.2.3, basiert auf Shattered Pixel Dungeon 4.0.3. Android 7.0 oder neuer.",
 	dlApk: "APK auf GitHub", dlFdroid: "F-Droid: bald verfügbar",
 	dlNote: "Zum Installieren der APK musst du deinem Browser oder Dateimanager erlauben, Apps zu installieren.",
 	foot: "Pixel Dungeon COOP · GPL-3.0 · Grafik und Musik aus Shattered Pixel Dungeon",
