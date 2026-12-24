@@ -16,7 +16,7 @@ const DE = {
 	f5t: "Kein Konto, kein Server", f5: "Der Host teilt eine Einladung, der Partner öffnet sie. Keine Registrierung, keine Lobby, keine Werbung.",
 	f6t: "Verschlüsselte Verbindung", f6: "Direkt im selben WLAN oder über das Internet, sonst über Relays. Immer Ende-zu-Ende verschlüsselt.",
 	f7t: "Zeigen und chatten", f7: "Zeig deinem Partner, wohin es geht, warne vor einer Falle oder sag einfach Hallo.",
-	f8t: "Spielstände zum Mitnehmen", f8: "Der Lauf wird automatisch gesichert, auf Leicht kannst du zusätzlich in sechs Plätze speichern. Alle Spielstände in eine Datei exportieren und auf ein anderes Gerät mitnehmen.",
+	f8t: "Spielstände zum Mitnehmen", f8: "Jeder Lauf wird automatisch gesichert, auf Leicht kannst du zusätzlich in 20 Plätze speichern. Alle Spielstände in eine Datei exportieren und auf ein anderes Gerät mitnehmen.",
 	f9t: "Ganz Shattered PD", f9: "Sechs Helden mit Unterklassen und Talenten, Hunderte Gegenstände, fünf Regionen mit 26 Ebenen, Bosse, Herausforderungen und Abzeichen.",
 
 	kTogether: "Zusammen spielen", hTogether: "In drei Schritten bereit",
@@ -48,7 +48,7 @@ const DE = {
 	q6: "Wo melde ich Fehler?", a6: 'Im <a href="https://github.com/pixeldungeoncoop/pixel-dungeon-coop/issues">Issue-Tracker</a>, bitte nicht bei Shattered Pixel Dungeon.',
 
 	kDl: "Download", hDl: "Schnapp dir jemanden und steig hinab",
-	iDl: "Aktuelle Version 0.2.3, basiert auf Shattered Pixel Dungeon 4.0.3. Android 7.0 oder neuer.",
+	iDl: "Aktuelle Version 0.2.4, basiert auf Shattered Pixel Dungeon 4.0.4. Android 7.0 oder neuer.",
 	dlApk: "APK auf GitHub", dlFdroid: "F-Droid: bald verfügbar",
 	dlNote: "Zum Installieren der APK musst du deinem Browser oder Dateimanager erlauben, Apps zu installieren.",
 	foot: "Pixel Dungeon COOP · GPL-3.0 · Grafik und Musik aus Shattered Pixel Dungeon",
